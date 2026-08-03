@@ -14,20 +14,39 @@ MIRROR_VERSION_FILE=
 [[ "$MIRROR_SNAPSHOT" == "y" ]] && MIRROR_VERSION_FILE=files/build/versions/default/versions-mirror
 [ -f target/versions/default/versions-mirror ] && MIRROR_VERSION_FILE=target/versions/default/versions-mirror
 
-# The default mirror urls
+# Default mirrors
 DEFAULT_MIRROR_URLS=http://debian-archive.trafficmanager.net/debian/
-DEFAULT_MIRROR_SECURITY_URLS=http://debian-archive.trafficmanager.net/debian-security/
+DEFAULT_MIRROR_SECURITY_URLS=http://deb.debian.org/debian-security/
 
-
-# The debian-archive.trafficmanager.net does not support armhf, use debian.org instead
-if [ "$ARCHITECTURE" == "armhf" ]; then
+# The trafficmanager mirror does not support armhf
+if [ "$ARCHITECTURE" = "armhf" ]; then
     DEFAULT_MIRROR_URLS=http://deb.debian.org/debian/
     DEFAULT_MIRROR_SECURITY_URLS=http://deb.debian.org/debian-security/
 fi
 
-if [ "$DISTRIBUTION" == "buster" ] || [ "$DISTRIBUTION" == "bullseye" ]; then
+# Archived Debian distributions
+if [ "$DISTRIBUTION" = "buster" ]; then
     DEFAULT_MIRROR_URLS=http://archive.debian.org/debian/
+    DEFAULT_MIRROR_SECURITY_URLS=http://archive.debian.org/debian-security/
+elif [ "$DISTRIBUTION" = "bullseye" ]; then
+    DEFAULT_MIRROR_URLS=http://archive.debian.org/debian/
+    DEFAULT_MIRROR_SECURITY_URLS=http://security.debian.org/debian-security/
 fi
+
+# The default mirror urls
+# DEFAULT_MIRROR_URLS=http://debian-archive.trafficmanager.net/debian/
+#DEFAULT_MIRROR_SECURITY_URLS=http://archive.debian.org/debian-security/
+
+
+# The debian-archive.trafficmanager.net does not support armhf, use debian.org instead
+#if [ "$ARCHITECTURE" == "armhf" ]; then
+#    DEFAULT_MIRROR_URLS=http://deb.debian.org/debian/
+#    DEFAULT_MIRROR_SECURITY_URLS=http://deb.debian.org/debian-security/
+#fi
+#
+#if [ "$DISTRIBUTION" == "buster" ] || [ "$DISTRIBUTION" == "bullseye" ]; then
+#    DEFAULT_MIRROR_URLS=http://archive.debian.org/debian/
+#fi
 
 if [ "$MIRROR_SNAPSHOT" == y ]; then
     if [ -f "$MIRROR_VERSION_FILE" ]; then
